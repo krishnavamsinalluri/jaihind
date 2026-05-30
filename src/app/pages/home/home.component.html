@@ -1,0 +1,135 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="overlay-gradient"></div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <span class="badge-premium mb-3">📍 Madhapur, Hyderabad</span>
+      <h1>Premium Office Spaces &amp;<br><span class="text-accent">Conference Facilities</span></h1>
+      <p>Experience world-class workspaces at Jaihind Enclave — where productivity meets comfort in the heart of Madhapur's IT corridor.</p>
+      <div class="hero-btns">
+        <a routerLink="/contact" class="btn-primary-custom">
+          <i class="fas fa-calendar-check"></i> Book Conference Room
+        </a>
+        <a routerLink="/spaces" class="btn-outline-custom">
+          <i class="fas fa-th-large"></i> Explore Spaces
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Conference Rooms</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Office Desks</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">1 Gbps</span><span class="stat-label">Internet Speed</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- CAROUSEL -->
+<section class="section-padding-sm" style="background:var(--gray-100)">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Gallery</span>
+      <h2 class="section-title">A Glimpse Inside</h2>
+      <div class="divider-accent"></div>
+    </div>
+    <div class="carousel-wrap">
+      <div class="carousel-slide" [style.background]="slides[activeSlide].bg">
+        <div class="carousel-inner">
+          <i [class]="slides[activeSlide].icon + ' carousel-icon'"></i>
+          <p class="carousel-label">{{ slides[activeSlide].label }}</p>
+        </div>
+      </div>
+      <button class="carousel-btn prev" (click)="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+      <button class="carousel-btn next" (click)="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+      <div class="carousel-dots">
+        <button *ngFor="let s of slides; let i = index" class="dot" [class.active]="i === activeSlide" (click)="goToSlide(i)"></button>
+      </div>
+    </div>
+    <div class="carousel-thumbs">
+      <div *ngFor="let s of slides; let i = index" class="thumb" [class.active]="i === activeSlide" (click)="goToSlide(i)" [style.background]="s.bg">
+        <i [class]="s.icon"></i>
+        <span>{{ s.label }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section class="section-padding">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-title">World-Class Facilities</h2>
+      <div class="divider-accent"></div>
+      <p class="section-subtitle mt-3">Everything you need to run your business efficiently, all under one roof.</p>
+    </div>
+    <div class="facilities-grid">
+      <div *ngFor="let f of facilities" class="card-premium facility-card">
+        <div class="facility-icon"><i [class]="f.icon"></i></div>
+        <span class="badge-premium mb-2">{{ f.badge }}</span>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.desc }}</p>
+        <a routerLink="/spaces" class="facility-link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section-padding features-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <span class="section-tag">Why Jaihind Enclave</span>
+        <h2 class="section-title">Everything Your Business Needs</h2>
+        <div class="divider-accent-left divider-accent"></div>
+        <p class="section-subtitle mt-4">Strategically located in Madhapur with premium amenities designed for modern businesses.</p>
+        <a routerLink="/about" class="btn-primary-custom mt-4">Discover More</a>
+      </div>
+      <div class="col-lg-7">
+        <div class="features-grid">
+          <div *ngFor="let f of features" class="feature-item">
+            <div class="feature-icon"><i [class]="f.icon"></i></div>
+            <div>
+              <h4>{{ f.title }}</h4>
+              <p>{{ f.desc }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section-padding" style="background:var(--gray-100)">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Our Advantage</span>
+      <h2 class="section-title">Why Choose Us</h2>
+      <div class="divider-accent"></div>
+    </div>
+    <div class="why-grid">
+      <div *ngFor="let w of whyUs" class="why-card">
+        <div class="why-icon"><i [class]="w.icon"></i></div>
+        <h3>{{ w.title }}</h3>
+        <p>{{ w.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="overlay-gradient"></div>
+  <div class="container cta-content">
+    <h2>Looking for Office Space or a Meeting Room?</h2>
+    <p>Get in touch today and let us help you find the perfect workspace solution.</p>
+    <a routerLink="/contact" class="btn-accent">
+      <i class="fas fa-paper-plane"></i> Contact Us Today
+    </a>
+  </div>
+</section>

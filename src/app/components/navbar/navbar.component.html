@@ -1,0 +1,23 @@
+<nav class="navbar" [class.scrolled]="scrolled">
+  <div class="container">
+    <a routerLink="/" class="navbar-brand" (click)="closeMenu()">
+      <span class="brand-icon"><i class="fas fa-building"></i></span>
+      <div class="brand-text">
+        <span class="brand-main">Jaihind Enclave</span>
+        <span class="brand-sub">Madhapur</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" [class.open]="menuOpen">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Home</a></li>
+      <li><a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About Us</a></li>
+      <li><a routerLink="/spaces" routerLinkActive="active" (click)="closeMenu()">Spaces</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a></li>
+      <li><a routerLink="/contact" class="btn-nav" (click)="closeMenu()">Book Now</a></li>
+    </ul>
+
+    <button class="hamburger" (click)="toggleMenu()" [class.open]="menuOpen" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>

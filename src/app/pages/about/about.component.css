@@ -1,0 +1,46 @@
+.page-hero { min-height: 50vh; position: relative; display: flex; align-items: center; background: linear-gradient(135deg, #0d1b2a 0%, #1a3c6e 100%); padding-top: 80px; }
+.page-hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 60px 24px; }
+.page-hero h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; color: white; margin: 12px 0 16px; }
+.page-hero p { font-size: 17px; color: rgba(255,255,255,0.75); max-width: 500px; }
+
+.about-visual { position: relative; }
+.about-img-main { background: linear-gradient(135deg, #0d1b2a, #1a3c6e); border-radius: var(--radius-lg); height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); font-size: 80px; gap: 16px; }
+.about-img-main span { font-size: 20px; font-weight: 700; color: rgba(255,255,255,0.7); }
+.about-badge-float { position: absolute; bottom: -20px; right: -20px; background: var(--accent); color: white; border-radius: var(--radius); padding: 20px 24px; text-align: center; box-shadow: var(--shadow-lg); }
+.about-badge-float strong { display: block; font-size: 28px; font-weight: 800; }
+.about-badge-float span { font-size: 12px; font-weight: 600; opacity: 0.9; }
+
+.about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.highlight-item { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--primary); }
+.highlight-item i { color: var(--accent); font-size: 16px; }
+
+.values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.value-card { padding: 36px 28px; text-align: center; }
+.value-icon { width: 72px; height: 72px; background: rgba(26,60,110,0.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--primary); margin: 0 auto 20px; transition: all 0.3s; }
+.value-card:hover .value-icon { background: var(--primary); color: white; }
+.value-card h3 { font-size: 17px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+.value-card p { font-size: 14px; color: var(--gray-600); line-height: 1.7; }
+
+.timeline { position: relative; max-width: 800px; margin: 0 auto; }
+.timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--gray-200); transform: translateX(-50%); }
+.timeline-item { display: flex; justify-content: flex-end; padding-right: calc(50% + 32px); margin-bottom: 40px; position: relative; }
+.timeline-item.right { justify-content: flex-start; padding-right: 0; padding-left: calc(50% + 32px); }
+.timeline-card { padding: 24px 28px; max-width: 320px; }
+.timeline-year { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 8px; }
+.timeline-card h3 { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+.timeline-card p { font-size: 14px; color: var(--gray-600); margin: 0; }
+.timeline-dot { position: absolute; left: 50%; top: 24px; width: 14px; height: 14px; background: var(--accent); border-radius: 50%; transform: translateX(-50%); border: 3px solid white; box-shadow: 0 0 0 3px var(--accent); }
+
+.vision-section { position: relative; padding: 100px 0; background: linear-gradient(135deg, #0d1b2a 0%, #1a3c6e 100%); text-align: center; overflow: hidden; }
+.vision-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.vision-section h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; color: white; margin-bottom: 16px; }
+.vision-section p { font-size: 17px; color: rgba(255,255,255,0.75); max-width: 600px; margin: 0 auto 36px; line-height: 1.8; }
+
+@media (max-width: 991px) { .values-grid { grid-template-columns: 1fr 1fr; } .about-badge-float { right: 0; } }
+@media (max-width: 767px) {
+  .timeline::before { left: 16px; }
+  .timeline-item, .timeline-item.right { justify-content: flex-start; padding: 0 0 0 48px; }
+  .timeline-dot { left: 16px; }
+  .about-highlights { grid-template-columns: 1fr; }
+}
+@media (max-width: 576px) { .values-grid { grid-template-columns: 1fr; } }

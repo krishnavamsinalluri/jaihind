@@ -1,0 +1,118 @@
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="overlay-gradient"></div>
+  <div class="container page-hero-content">
+    <span class="section-tag">Get In Touch</span>
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you. Reach out for bookings, enquiries, or a site visit.</p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section-padding">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Left Info Panel -->
+      <div class="contact-left">
+        <div class="contact-info-card">
+          <h3>Let's Connect</h3>
+          <p>Whether you're looking to book a conference room, enquire about office space, or just want to visit — we're here to help.</p>
+          <div class="contact-info-list">
+            <div *ngFor="let c of contactInfo" class="contact-info-item">
+              <div class="contact-info-icon"><i [class]="c.icon"></i></div>
+              <div>
+                <span class="contact-info-label">{{ c.label }}</span>
+                <a *ngIf="c.href" [href]="c.href" class="contact-info-value">{{ c.value }}</a>
+                <p *ngIf="!c.href" class="contact-info-value">{{ c.value }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-socials">
+            <p class="socials-label">Follow Us</p>
+            <div class="socials-row">
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Form -->
+      <div class="contact-right">
+        <div class="contact-form-card">
+          <h3>Send a Message</h3>
+
+          <div *ngIf="status" class="alert" [class.alert-success]="status.type === 'success'" [class.alert-error]="status.type === 'error'">
+            {{ status.msg }}
+          </div>
+
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+            <div class="form-row">
+              <div class="form-group" [class.has-error]="f['from_name'].invalid && f['from_name'].touched">
+                <label>Full Name <span class="required">*</span></label>
+                <input type="text" formControlName="from_name" placeholder="Your full name">
+                <span class="error-msg" *ngIf="f['from_name'].errors?.['required'] && f['from_name'].touched">Name is required.</span>
+                <span class="error-msg" *ngIf="f['from_name'].errors?.['minlength'] && f['from_name'].touched">Minimum 2 characters.</span>
+              </div>
+              <div class="form-group" [class.has-error]="f['from_email'].invalid && f['from_email'].touched">
+                <label>Email Address <span class="required">*</span></label>
+                <input type="email" formControlName="from_email" placeholder="your@email.com">
+                <span class="error-msg" *ngIf="f['from_email'].errors?.['required'] && f['from_email'].touched">Email is required.</span>
+                <span class="error-msg" *ngIf="f['from_email'].errors?.['email'] && f['from_email'].touched">Enter a valid email.</span>
+              </div>
+            </div>
+            <div class="form-group" [class.has-error]="f['phone'].invalid && f['phone'].touched">
+              <label>Phone Number</label>
+              <input type="tel" formControlName="phone" placeholder="10-digit mobile number">
+              <span class="error-msg" *ngIf="f['phone'].errors?.['pattern'] && f['phone'].touched">Enter a valid 10-digit number.</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group" [class.has-error]="f['area'].invalid && f['area'].touched">
+                <label>Area Required <span class="required">*</span></label>
+                <select formControlName="area">
+                  <option value="" disabled selected>Select area size</option>
+                  <option value="Below 500 sq ft">Below 500 sq ft</option>
+                  <option value="500 – 1000 sq ft">500 – 1000 sq ft</option>
+                  <option value="1000 – 2000 sq ft">1000 – 2000 sq ft</option>
+                  <option value="Above 2000 sq ft">Above 2000 sq ft</option>
+                </select>
+                <span class="error-msg" *ngIf="f['area'].errors?.['required'] && f['area'].touched">Please select an area.</span>
+              </div>
+              <div class="form-group" [class.has-error]="f['desks'].invalid && f['desks'].touched">
+                <label>No. of Desks Required <span class="required">*</span></label>
+                <input type="number" formControlName="desks" placeholder="e.g. 5" min="1">
+                <span class="error-msg" *ngIf="f['desks'].errors?.['required'] && f['desks'].touched">Number of desks is required.</span>
+                <span class="error-msg" *ngIf="f['desks'].errors?.['min'] && f['desks'].touched">Minimum 1 desk.</span>
+              </div>
+            </div>
+            <div class="form-group" [class.has-error]="f['message'].invalid && f['message'].touched">
+              <label>Message <span class="required">*</span></label>
+              <textarea formControlName="message" rows="5" placeholder="Tell us about your requirements..."></textarea>
+              <span class="error-msg" *ngIf="f['message'].errors?.['required'] && f['message'].touched">Message is required.</span>
+              <span class="error-msg" *ngIf="f['message'].errors?.['minlength'] && f['message'].touched">Minimum 10 characters.</span>
+            </div>
+            <button type="submit" class="submit-btn" [disabled]="loading">
+              <span *ngIf="!loading"><i class="fas fa-paper-plane"></i> Send Message</span>
+              <span *ngIf="loading"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Map Placeholder -->
+    <div class="map-placeholder mt-5">
+      <div class="map-inner">
+        <i class="fas fa-map-marked-alt"></i>
+        <h3>Jaihind Enclave, Madhapur</h3>
+        <p>Madhapur, Hyderabad – 500081, Telangana, India</p>
+        <a href="https://maps.google.com/?q=Madhapur+Hyderabad" target="_blank" class="btn-primary-custom mt-3">
+          <i class="fas fa-directions"></i> Get Directions
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

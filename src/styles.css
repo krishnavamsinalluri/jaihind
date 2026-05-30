@@ -1,1 +1,111 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #1a3c6e;
+  --primary-light: #2a5298;
+  --accent: #c9a84c;
+  --dark: #0d1b2a;
+  --gray-100: #f8f9fa;
+  --gray-200: #e9ecef;
+  --gray-600: #6c757d;
+  --white: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow: 0 8px 30px rgba(0,0,0,0.12);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: all 0.3s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; color: var(--dark); line-height: 1.7; background: var(--white); }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; transition: var(--transition); }
+ul { list-style: none; padding: 0; margin: 0; }
+
+/* ── Typography ── */
+.section-tag { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 3px; display: block; margin-bottom: 12px; }
+.section-title { font-size: clamp(28px, 4vw, 42px); font-weight: 800; color: var(--primary); line-height: 1.2; margin-bottom: 16px; }
+.section-subtitle { font-size: 16px; color: var(--gray-600); max-width: 560px; line-height: 1.8; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-header .section-subtitle { margin: 0 auto; }
+
+/* ── Spacing ── */
+.section-padding { padding: 100px 0; }
+.section-padding-sm { padding: 60px 0; }
+
+/* ── Buttons ── */
+.btn-primary-custom {
+  background: var(--primary);
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 15px;
+  border: 2px solid var(--primary);
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary-custom:hover { background: var(--primary-light); border-color: var(--primary-light); color: var(--white); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,60,110,0.35); }
+
+.btn-outline-custom {
+  background: transparent;
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 15px;
+  border: 2px solid var(--white);
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-outline-custom:hover { background: var(--white); color: var(--primary); transform: translateY(-2px); }
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 15px;
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-accent:hover { background: #b8963e; border-color: #b8963e; color: var(--white); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.4); }
+
+/* ── Cards ── */
+.card-premium {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--gray-200);
+  transition: var(--transition);
+  overflow: hidden;
+}
+.card-premium:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+
+/* ── Divider ── */
+.divider-accent { width: 60px; height: 4px; background: var(--accent); border-radius: 2px; margin: 16px auto 0; }
+.divider-accent-left { margin: 16px 0 0; }
+
+/* ── Overlay ── */
+.overlay-dark { position: absolute; inset: 0; background: rgba(13,27,42,0.6); }
+.overlay-gradient { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(13,27,42,0.85) 0%, rgba(26,60,110,0.6) 100%); }
+
+/* ── Badge ── */
+.badge-premium { background: rgba(201,168,76,0.15); color: var(--accent); font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 20px; border: 1px solid rgba(201,168,76,0.3); display: inline-block; }
+
+/* ── Responsive ── */
+@media (max-width: 991px) { .section-padding { padding: 70px 0; } }
+@media (max-width: 767px) { .section-padding { padding: 50px 0; } .section-header { margin-bottom: 40px; } }

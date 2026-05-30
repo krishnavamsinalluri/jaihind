@@ -1,0 +1,115 @@
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="overlay-gradient"></div>
+  <div class="container page-hero-content">
+    <span class="section-tag">Our Spaces</span>
+    <h1>Find Your Perfect Workspace</h1>
+    <p>From intimate meeting pods to full boardrooms — we have the right space for every need.</p>
+  </div>
+</section>
+
+<!-- Conference Rooms -->
+<section class="section-padding">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Book a Room</span>
+      <h2 class="section-title">Conference Rooms</h2>
+      <div class="divider-accent"></div>
+      <p class="section-subtitle mt-3">Fully equipped meeting rooms for every occasion.</p>
+    </div>
+    <div class="spaces-grid">
+      <div *ngFor="let r of conferenceRooms" class="space-card card-premium">
+        <div class="space-img" [style.background]="r.bg">
+          <i class="fas fa-chalkboard-teacher space-img-icon"></i>
+
+        </div>
+        <div class="space-body">
+          <h3>{{ r.name }}</h3>
+          <div class="space-meta">
+            <span><i class="fas fa-users"></i> Up to {{ r.capacity }} people</span>
+            <span><i class="fas fa-ruler-combined"></i> {{ r.size }}</span>
+          </div>
+          <div class="space-amenities">
+            <span *ngFor="let a of r.amenities" class="amenity-tag">{{ a }}</span>
+          </div>
+          <a routerLink="/contact" class="btn-primary-custom w-100 justify-content-center mt-3">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Office Spaces -->
+<section class="section-padding" style="background:var(--gray-100)">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Work Here</span>
+      <h2 class="section-title">Office Spaces</h2>
+      <div class="divider-accent"></div>
+      <p class="section-subtitle mt-3">Flexible office solutions tailored to your business size.</p>
+    </div>
+    <div class="spaces-grid">
+      <div *ngFor="let o of officeSpaces" class="space-card card-premium">
+        <div class="space-img" [style.background]="o.bg">
+          <i class="fas fa-briefcase space-img-icon"></i>
+          <!-- <span class="space-price-badge">{{ o.price }}</span> -->
+        </div>
+        <div class="space-body">
+          <h3>{{ o.name }}</h3>
+          <div class="space-meta">
+            <span><i class="fas fa-chair"></i> {{ o.desks }} desks</span>
+            <span><i class="fas fa-ruler-combined"></i> {{ o.size }}</span>
+          </div>
+          <div class="space-amenities">
+            <span *ngFor="let f of o.features" class="amenity-tag">{{ f }}</span>
+          </div>
+          <a routerLink="/contact" class="btn-outline-dark w-100 justify-content-center mt-3">
+            <i class="fas fa-envelope"></i> Enquire Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Café -->
+<section class="section-padding">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="cafe-visual">
+          <i class="fas fa-coffee"></i>
+          <span>Café & Lounge</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="section-tag">Relax & Recharge</span>
+        <h2 class="section-title">Café & Lounge Area</h2>
+        <div class="divider-accent-left divider-accent"></div>
+        <p class="mt-4" style="color:var(--gray-600);line-height:1.9">Our vibrant café is the perfect spot to unwind, catch up with colleagues, or hold informal meetings over a cup of premium coffee. Open to all building tenants and visitors.</p>
+        <div class="cafe-items mt-4">
+          <div *ngFor="let c of cafeItems" class="cafe-item">
+            <div class="cafe-item-icon"><i [class]="c.icon"></i></div>
+            <div>
+              <h4>{{ c.name }}</h4>
+              <p>{{ c.desc }}</p>
+            </div>
+          </div>
+        </div>
+        <a routerLink="/contact" class="btn-primary-custom mt-4">Visit Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="spaces-cta">
+  <div class="overlay-gradient"></div>
+  <div class="container spaces-cta-content">
+    <h2>Can't Find What You're Looking For?</h2>
+    <p>Contact us and we'll create a custom workspace solution just for you.</p>
+    <a routerLink="/contact" class="btn-accent"><i class="fas fa-phone"></i> Talk to Us</a>
+  </div>
+</section>
